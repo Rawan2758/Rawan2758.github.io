@@ -1,0 +1,54 @@
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden; /* the canvas is the whole page */
+  background: #04060f;
+  color: #f3efe6;
+  font-family: Georgia, serif;
+}
+
+canvas { display: block; cursor: grab; touch-action: none; } /* touch-action: finger drags don't scroll */
+
+/* Bottom panel: flex + wrap, so on a narrow screen the status simply drops below the label */
+#panel {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;
+  padding: 3rem clamp(1rem, 5vw, 4rem) 1.5rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65)); /* keeps text readable on any sky */
+  pointer-events: none; /* clicks pass through to the canvas... */
+}
+
+h1 { font-size: 1rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; }
+h2 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 400; line-height: 1.1; }
+#arabic { font-size: 1.5rem; opacity: 0.8; text-align: left; }
+#hint { max-width: 34ch; margin-top: 0.75rem; opacity: 0.6; }
+#status { text-align: right; line-height: 1.5; }
+#status p { opacity: 0.65; }
+#clock { font-size: 1.5rem; opacity: 1 !important; }
+
+button {
+  pointer-events: auto; /* ...except on buttons */
+  margin-top: 0.75rem; padding: 0.5rem 1rem;
+  font: inherit; color: inherit; background: transparent;
+  border: 1px solid rgba(243, 239, 230, 0.5); border-radius: 999px; cursor: pointer;
+}
+button:hover { background: rgba(243, 239, 230, 0.15); }
+
+/* Transition 1: label fades when the state changes (JS adds/removes .fade) */
+#label { transition: opacity 0.5s, transform 0.5s; }
+#label.fade { opacity: 0; transform: translateY(8px); }
+
+/* Transition 2: hint fades away after the first interaction */
+#hint { transition: opacity 1s; }
+#hint.hidden { opacity: 0; }
+
+/* Transition 3: the note fades in on press, out on release */
+#reveal {
+  position: fixed; transform: translate(-50%, -50%);
+  width: min(80vw, 20rem); padding: 1rem 1.25rem; text-align: center; line-height: 1.5;
+  background: rgba(10, 14, 30, 0.8); color: #f3efe6; border-radius: 12px;
+  opacity: 0; pointer-events: none; transition: opacity 0.6s;
+}
+#reveal.visible { opacity: 1; }
+#reveal strong { display: block; font-size: 1.25rem; font-weight: 400; }
