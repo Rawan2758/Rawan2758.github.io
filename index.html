@@ -1,50 +1,38 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jerusalem</title>
-    <link rel="stylesheet" href="Lab3.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prayer Times in Jerusalem</title>
+    <link rel="stylesheet" href="ei.css" />
+  </head>
+  <body>
+    <!-- Everything visual is drawn on this one canvas -->
+    <canvas id="sky"></canvas>
 
-    <header>
-        <h1>A Day in Jerusalem</h1>
-        <p>Explore how changing the sequence alters the travel story.</p>
-    </header>
+    <!-- Note that appears while the star is pressed -->
+    <div id="reveal">
+      <strong id="reveal-title"></strong>
+      <span id="reveal-text"></span>
+    </div>
 
-    <main>
-        <!-- Interactive Control Buttons -->
-        <div class="controls">
-            <button id="seqA-btn">Sequence A: Morning Market Walk</button>
-            <button id="seqB-btn">Sequence B: Afternoon Study</button>
-        </div>
+    <!-- Text and buttons along the bottom -->
+    <div id="panel">
+      <div id="label">
+        <h1>Prayer Times in Jerusalem</h1>
+        <h2 id="state-name">Dhuhr</h2>
+        <p id="arabic" lang="ar" dir="rtl">الظهر</p>
+        <p id="hint">Drag the sky to move through the day. Press and hold the star to read about the hour.</p>
+      </div>
+      <div id="status">
+        <p id="clock">Jerusalem</p>
+        <p id="weather">Loading weather</p>
+        <p id="source">Loading prayer times</p>
+        <button id="audio-btn" type="button">Play recording</button>
+        <button id="live-btn" type="button">Return to now</button>
+      </div>
+    </div>
 
-        <h2 id="story-title">Sequence A: Morning Market Walk</h2>
-
-        <!-- Story Cards Container -->
-        <div class="story-container">
-            <div class="card">
-                <h3>Beginning</h3>
-                <img id="frame1" src="img1.jpeg" alt="Person Reading">
-                <p id="caption1">1. Starting the day reading.</p>
-            </div>
-
-            <div class="card">
-                <h3>Middle</h3>
-                <img id="frame2" src="img2.jpeg" alt="Person Walking">
-                <p id="caption2">2. Strolling through the streets.</p>
-            </div>
-
-            <div class="card">
-                <h3>End</h3>
-                <img id="frame3" src="img3.jpeg" alt="Person Buying Bread">
-                <p id="caption3">3. Buying fresh bread for lunch.</p>
-            </div>
-        </div>
-    </main>
-
-    <!-- Link to JavaScript File -->
-    <script src="Lab3.js"></script>
-</body>
+    <script src="ei.js"></script>
+  </body>
 </html>
